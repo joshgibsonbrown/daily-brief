@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Brief — Wednesday, December 9, 2026</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --bg-elevated: #14171b;
+    --border: #262a30;
+    --text: #e8e8e6;
+    --text-dim: #9aa0a6;
+    --accent: #e0a458;
+    --accent-dim: #7a5a30;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 16px 16px 64px; }
+  header { padding: 16px 0 8px; }
+  header h1 { font-size: 1.4rem; margin: 0 0 2px; }
+  header .date { color: var(--text-dim); font-size: 0.9rem; }
+  .tabs, .tag-filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs { border-bottom: 1px solid var(--border); }
+  .tab, .tag-filter {
+    flex: 0 0 auto;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tab.active, .tag-filter.active {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .tag-filter[disabled] {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .story {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+  }
+  .story:last-child { border-bottom: none; }
+  .story-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .bucket-pill {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    background: rgba(224, 164, 88, 0.12);
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+  .tag {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+  .story h2 { font-size: 1.2rem; line-height: 1.35; margin: 0 0 8px; }
+  .story-source { font-size: 0.8rem; color: var(--text-dim); margin: 0 0 14px; }
+  .story-source a { color: var(--text-dim); }
+  .story-source a:hover { color: var(--text); }
+  .story h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin: 18px 0 8px; }
+  .story h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin: 16px 0 6px; }
+  .tldr { margin: 0 0 4px; padding-left: 20px; }
+  .tldr li { margin-bottom: 6px; font-size: 0.95rem; }
+  .take p, .other-side p, .say-more-content p { margin: 0 0 12px; font-size: 0.95rem; }
+  .other-side { border-left: 2px solid var(--accent-dim); padding-left: 12px; }
+  details.say-more { margin-top: 16px; }
+  summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .say-more-content { margin-top: 12px; }
+  .related ul { padding-left: 20px; margin: 0; }
+  .related a { color: var(--text-dim); font-size: 0.85rem; word-break: break-word; }
+  .story.hidden { display: none; }
+  .no-match { color: var(--text-dim); font-size: 0.9rem; padding: 40px 0; margin: 0; }
+  .no-match button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  footer { color: var(--text-dim); font-size: 0.8rem; text-align: center; padding-top: 24px; }
+  footer a { color: var(--text-dim); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Daily Brief</h1>
+    <div class="date">Wednesday, December 9, 2026</div>
+  </header>
+
+  <nav class="tabs" aria-label="Filter by section">
+    <button type="button" class="tab active" data-bucket="all" aria-pressed="true">All</button>
+<button type="button" class="tab" data-bucket="private-markets" aria-pressed="false">Private Markets</button>
+<button type="button" class="tab" data-bucket="iconiq-portfolio" aria-pressed="false">ICONIQ Portfolio Companies</button>
+<button type="button" class="tab" data-bucket="financial-markets" aria-pressed="false">Financial Markets &amp; Economic News</button>
+  </nav>
+
+  <nav class="tag-filters" aria-label="Filter by tag">
+    <button type="button" class="tag-filter active" data-tag="all" aria-pressed="true">All tags</button>
+<button type="button" class="tag-filter" data-tag="AI Costs" aria-pressed="false">AI Costs</button>
+<button type="button" class="tag-filter" data-tag="AI Infrastructure" aria-pressed="false">AI Infrastructure</button>
+<button type="button" class="tag-filter" data-tag="Canva" aria-pressed="false">Canva</button>
+<button type="button" class="tag-filter" data-tag="Credit" aria-pressed="false">Credit</button>
+<button type="button" class="tag-filter" data-tag="Database" aria-pressed="false">Database</button>
+<button type="button" class="tag-filter" data-tag="Fed Policy" aria-pressed="false">Fed Policy</button>
+<button type="button" class="tag-filter" data-tag="Goldman Sachs" aria-pressed="false">Goldman Sachs</button>
+<button type="button" class="tag-filter" data-tag="Governance" aria-pressed="false">Governance</button>
+<button type="button" class="tag-filter" data-tag="IPO" aria-pressed="false">IPO</button>
+<button type="button" class="tag-filter" data-tag="Nebius" aria-pressed="false">Nebius</button>
+<button type="button" class="tag-filter" data-tag="Pensions" aria-pressed="false">Pensions</button>
+<button type="button" class="tag-filter" data-tag="Rates" aria-pressed="false">Rates</button>
+<button type="button" class="tag-filter" data-tag="Secondaries" aria-pressed="false">Secondaries</button>
+<button type="button" class="tag-filter" data-tag="Treasuries" aria-pressed="false">Treasuries</button>
+  </nav>
+
+  <main id="stories">
+    
+  <article class="story" id="story-0-gps-are-using-lpac-sign-off-as-a-liability-shield-the-commit" data-bucket="private-markets" data-tags="Governance,Secondaries,Pensions">
+    <div class="story-meta">
+      <span class="bucket-pill">Private Markets</span>
+      <span class="tag">Governance</span>
+<span class="tag">Secondaries</span>
+<span class="tag">Pensions</span>
+    </div>
+    <h2>GPs are using LPAC sign-off as a liability shield. The committees were never built for that.</h2>
+    <div class="story-source"><a href="https://pitchbook.com/news/articles/gps-are-expecting-lps-to-do-more-than-just-waive-continuation-fund-conflicts" target="_blank" rel="noopener" title="GPs are expecting LPs to do more than just waive continuation fund conflicts - PitchBook">pitchbook.com</a></div>
+    <ul class="tldr">
+      <li>Alaska Permanent Fund Corp, which holds positions in more than 450 PE funds, says GPs are now asking LPACs to approve deal terms, valuations, and fees — not just waive conflicts, which was the committee's original function.</li>
+<li>GP-led transaction volume is on track for another record in 2026, straining advisory committees typically composed of just five to nine investors.</li>
+<li>One Meketa client runs only five new commitments per year and must now treat a forced continuation-fund roll as competing for one of those five slots.</li>
+    </ul>
+    <div class="take">
+      <h3>The take</h3>
+      <p>This is the fourth continuation-vehicle story in this section in under two weeks, but it's the first one about who actually signs the paperwork. The reporting is the governance underside of the CV boom we've been tracking: GP-led volume is on track for another record in 2026, and the LPACs — advisory committees of five to nine of a fund's largest investors — are now being handed the valuation, the fees and the deal terms to approve, not just the conflicts to waive.</p>
+<p>Allen Waldrop at Alaska Permanent, which sits in more than 450 PE funds, said the quiet part out loud: GPs are routing decisions through the LPAC so they can later tell the broader LP base &quot;the committee approved it.&quot; That's not governance. It's liability laundering. The GP is on both sides of the trade — selling the asset from Fund IV to a vehicle it also manages — and the one party with a structural incentive to lowball or highball the mark is now manufacturing a paper trail that puts its own largest LPs on the hook for the price.</p>
+<p>Here's the mechanism that should worry the VP. LPAC seats are concentrated in the biggest, most sophisticated investors — sovereigns, large pensions, the Alaskas and CalPERSs of the world. Those are exactly the institutions with the most capital rolling across the most funds, which means they're the ones being asked to bless the most CVs. They get the liability and the workload; the small LPs who merely &quot;didn't object&quot; get a free ride on the diligence. Meketa's Steve Hartt frames the capacity problem precisely — one client runs five line items a year and now has to treat a forced roll as competing for one of those five slots. A CV isn't an exit anymore. It's an unplanned primary commitment the GP drops on your desk with a short fuse and a double layer of fees.</p>
+<p>The structural shift nobody in these articles connects: the CV market scaled faster than the governance apparatus underneath it. We flagged $130 billion of CVs projected for 2026, 2.5x the 2022 level, against a $4 trillion pile of unsold companies that mostly won't clear at par. All that volume runs through a committee structure designed for the occasional conflict waiver, staffed by people who were never resourced to underwrite transactions mid-hold. When the 2021-vintage marks finally get tested — and they will, because CVs are increasingly where tired assets go to avoid a down-round sale — the question in the deposition won't be whether the GP mispriced it. It'll be why the LPAC signed.</p>
+<p>The practical move is unglamorous: if you hold an LPAC seat, treat every approval request as the GP transferring risk to you, and price your sign-off accordingly — independent fairness opinions you commission, not ones you're handed, and a documented election you can defend. If you're outside the committee, understand the big LPs are now underwriting the valuation you'll inherit. The fee stacking is the visible cost. The governance exposure is the one being handed over for free.</p>
+    </div>
+    <div class="other-side">
+      <h3>The other side</h3>
+      <p>The counterargument from the GP side, made explicitly by Debevoise &amp; Plimpton's Krishna Skandakumar, is that pulling LPACs deeper into the process is actually better governance — giving the most sophisticated investors real decision-making authority rather than a rubber-stamp conflict waiver. If the largest, most resourced LPs are approving terms, valuations, and fees with full disclosure including the transaction agreement and fairness opinions, the process is more transparent than the old model where the GP handled all of it unilaterally. More LP involvement, on this reading, is a feature, not a liability transfer.</p>
+    </div>
+    <details class="say-more">
+      <summary>Say more &rarr;</summary>
+      <div class="say-more-content">
+        <p>The governance problem here is structural, not incidental, and it compounds in a specific direction. LPAC seats go to the biggest investors — sovereigns like Alaska Permanent, large public pensions like CalPERS and CalSTRS, whose consultant Meketa is quoted directly in this piece. These are the institutions with capital spread across the most funds, which means they are also the ones receiving the most approval requests as GP-led volume scales. The workload and the liability concentrate at exactly the nodes least able to absorb more of either without additional staffing and budget that most public pension governance structures don't allow for on short notice.</p>
+<p>Hamilton Lane's Tom Kerr frames the underlying tension as a desire to return to a simpler era — commit to a fund, revisit it rarely, collect distributions. That model assumed the GP would manage the hold period and deliver an exit. The continuation fund breaks that assumption by inserting a mid-hold transaction that requires the LP to make an active investment decision, often on a compressed timeline, with a double or triple layer of fees attached. The LP didn't underwrite that decision when it committed to the original fund. It's being asked to underwrite it now, mid-hold, with less information than it would have had at initial commitment and less time than it would want.</p>
+<p>The fee layering is the most visible irritant, but the valuation question is the more consequential one. The GP is on both sides of the transaction — it manages the asset being transferred and it will manage the continuation vehicle receiving it. The price set at transfer determines what existing LPs who cash out receive and what rolling LPs and new secondary investors pay in. An independent fairness opinion helps, but the source material makes clear that GPs are handing those opinions to LPACs rather than LPACs commissioning them independently. That distinction matters enormously if the mark is later challenged: an opinion the GP selected and paid for is a different document than one the committee procured at arm's length.</p>
+<p>Meketa's Steve Hartt is direct that continuation funds are permanent fixtures — telling clients to be ready to respond rather than hoping the structure goes away. That's the right framing operationally, but it implies a resourcing decision that most LP organizations haven't made yet. Being ready to respond to a CV means having the internal capacity to underwrite a single-asset transaction mid-hold, evaluate a fairness opinion, and decide within a short window whether a roll is genuinely one of the best uses of a scarce commitment slot. For a public pension running five line items a year with a lean investment staff, that is not a marginal ask.</p>
+<p>The broader implication is that the CV market has scaled the transaction volume without scaling the institutional infrastructure underneath it. The $130 billion projected for 2026 — flagged in earlier coverage here, roughly 2.5 times the 2022 level — runs through committee structures designed for occasional conflict waivers, not repeated mid-hold underwriting. As long-dated 2021-vintage assets eventually need a home and CVs absorb more of that flow, the governance gap will widen before it narrows.</p>
+        <div class="related">
+          <h4>Related</h4>
+          <ul>
+            <li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-07.html#story-0-jpmorgan-counted-33-575-unsold-pe-backed-companies-worth-4-t">JPMorgan counted 33,575 unsold PE-backed companies worth $4 trillion. Most of it won't clear at anything close to par.</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-04.html#story-2-asian-family-offices-are-winning-the-negotiation-and-losing-">Asian family offices are winning the negotiation and losing the underwriting test</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-02.html#story-0-european-managers-took-38-of-global-secondaries-fundraising-">European managers took 38% of global secondaries fundraising. The aging NAV pile they're selling against keeps growing.</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </article>
+
+  <article class="story" id="story-1-canva-s-ipo-now-depends-entirely-on-a-product-it-launched-th" data-bucket="iconiq-portfolio" data-tags="Canva,AI Costs,IPO">
+    <div class="story-meta">
+      <span class="bucket-pill">ICONIQ Portfolio Companies</span>
+      <span class="tag">Canva</span>
+<span class="tag">AI Costs</span>
+<span class="tag">IPO</span>
+    </div>
+    <h2>Canva's IPO now depends entirely on a product it launched this week.</h2>
+    <div class="story-source"><a href="https://fortune.com/2026/12/08/canva-jumped-the-gun-ai-cora-relaunch/" target="_blank" rel="noopener" title="Canva 'jumped the gun' on AI, now bets on single agent Cora and human templates | Fortune">fortune.com</a>, <a href="https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/" target="_blank" rel="noopener" title="Canva launches Cora, a new AI assistant, after layoffs and slowing growth | TechCrunch">techcrunch.com</a>, <a href="https://www.investing.com/news/stock-market-news/australias-canva-unveils-antislop-ai-model-eyes-return-to-growth-and-ipo-5074371" target="_blank" rel="noopener" title="Australia’s Canva unveils ’anti-slop’ AI model, eyes return to growth and IPO By Reuters">investing.com</a></div>
+    <ul class="tldr">
+      <li>Canva AI 2.0 tripled usage overnight in April but was paused when the cost math inverted — Obrecht estimates 250 million monthly users spending just $1 each on AI would cost $250 million, nearly all of it going to outside model providers</li>
+<li>Cora, the replacement, runs primarily on Canva's own models and claims a 90%-plus reduction in AI delivery costs; it launched December 8 and carries no firm IPO timeline behind it</li>
+<li>Canva's paper valuation has ranged from $42 billion at the 2025 employee share sale to $27.5 billion per MSCI's broker-quote estimate, with early backers Blackbird and Airtree marking it at $34.9 billion</li>
+    </ul>
+    <div class="take">
+      <h3>The take</h3>
+      <p>Canva rolled out Cora this week — its second generative-AI relaunch in eight months — after April's Canva AI 2.0 tripled usage overnight and blew a hole in its cost structure. The company's own framing is a comeback story: build your own models, cut AI delivery costs 90%, reignite the freemium funnel, go public. Worth writing about because the honest admission buried in Obrecht's candor is more interesting than the product.</p>
+<p>Obrecht did the allocators' math for them. Of roughly 250 million monthly users, four-fifths are free. If each spent a dollar a month on AI, that's $250 million flowing almost entirely to outside model providers — on a business where free users don't convert fast enough to cover it. That is the real lesson of 2026's application-layer scramble: a freemium platform that bolts frontier inference onto 200 million non-payers is subsidizing OpenAI and Anthropic's revenue with its own margin. Canva didn't pause 2.0 because the product was bad. It paused because the unit economics inverted the moment the thing worked.</p>
+<p>So the &quot;build our own models&quot; pivot isn't a capability flex, it's a cost-of-goods decision. Cora runs mostly on Canva's own models and reaches for frontier labs only on the hardest tasks. That's the exact escalation pattern — cheap default, expensive fallback — that's eating frontier pricing everywhere. Canva just applied it to itself because it couldn't afford to be anyone's customer at that scale.</p>
+<p>Now look at what moved on the balance sheet. Blackbird and Airtree mark the company at $34.9 billion, down from the $42 billion of the 2025 employee tender. MSCI, pricing off broker quotes, says $27.5 billion. That is a one-third haircut from the last liquidity event, and it happened while management was telling the IPO story. Growth guidance got cut from 30% to 20%, 1,271 roles — 22% of staff — were removed, and Obrecht concedes 2.0 set growth back six months and pushed some customers to rivals.</p>
+<p>The uncomfortable part for anyone holding this position: the IPO is now explicitly gated on Cora working. &quot;We need to reaccelerate growth in order to be able to do a listing.&quot; That makes an unproven product, launched this week, the load-bearing input to the entire exit thesis — with no firm timeline and the comparison set actively punishing the trade. Figma trades roughly 50% below its $33 offer, around $9 billion. Databricks and Oura pulled or postponed. The window Obrecht called wide open in April has closed on him.</p>
+<p>The structural problem Canva can't price-cut away is that Gemini, ChatGPT, and Claude now generate presentations and posters natively, for free, inside products users already open. Canva's answer — human-made templates, a $200 million creator fund, &quot;anti-slop&quot; positioning — is a differentiation bet on taste rather than intelligence. It might work. But it's a defense of the application layer by a company that just proved it can't profitably rent the intelligence layer, and the public market will underwrite growth, not the narrative that growth is coming.</p>
+    </div>
+    <div class="other-side">
+      <h3>The other side</h3>
+      <p>The 90% cost reduction is the number that actually matters here, and if it holds at scale it changes the unit economics of the entire freemium stack. Canva has 250 million monthly users, more than 80 million of whom have already used its AI features, and a design-native model that understands its own proprietary format is a real moat against general-purpose chatbots that produce flat, uneditable outputs. The creator fund and human-template layer also give Canva a defensible answer to the AI-slop problem that Gemini and ChatGPT cannot easily replicate — and if that positioning converts even a fraction of free users to paid tiers, the growth reacceleration story becomes self-funding.</p>
+    </div>
+    <details class="say-more">
+      <summary>Say more &rarr;</summary>
+      <div class="say-more-content">
+        <p>The detail Obrecht volunteered about the $250 million monthly cost exposure is worth sitting with. That figure assumes only a dollar of AI consumption per user per month — a floor, not a ceiling — and it assumes the current user mix holds. Canva's free tier accounts for roughly four-fifths of its 250 million monthly users. The freemium model works when the marginal cost of serving a free user is close to zero; inference costs broke that assumption the moment Canva AI 2.0 launched and usage tripled overnight. Obrecht's phrase — 'we tried to squeeze an AI model into a software-as-a-service model' — is the clearest public admission yet that the standard SaaS playbook and frontier inference pricing are structurally incompatible at consumer scale.</p>
+<p>The build-your-own-models response is rational, but it carries its own risks. Canva's in-house models are described as handling the bulk of Cora's workload, with frontier labs reserved for the hardest tasks. The company claims designs generated through Cora cost 6% of what a frontier model would charge for the same output — a figure from the Forbes Australia coverage, sourced to Canva's own claims, so treat it as management guidance rather than audited fact. Even so, the direction is clear: Canva is engineering a two-tier inference stack where cheap proprietary models absorb volume and expensive external models absorb complexity. That is a sensible architecture, but it took eight months, a restructuring affecting 1,271 roles, and a six-month growth setback to get there.</p>
+<p>The valuation spread tells its own story. The gap between the $42 billion 2025 employee tender price and MSCI's $27.5 billion broker-quote estimate is not noise — it is the market repricing the IPO optionality that was baked into the earlier number. When Obrecht said in April that Canva was 'fully IPO ready,' the assumption was a 2027 listing into a receptive market. The comparison set has since deteriorated: Figma, the closest public analog in design software, trades roughly 50% below its $33 offer price at around $9 billion by the source material's account. Databricks and Oura have postponed or pulled listings. Rising bond yields are compressing the multiples that made software IPOs attractive in the first place.</p>
+<p>What Cora has to do, then, is not just reduce costs — it has to convert free users into paying ones fast enough to rebuild the growth rate from 20% back toward something that justifies a public offering at a valuation meaningfully above the current broker-quote range. Obrecht has been explicit: 'We need to reaccelerate growth in order to be able to do a listing.' That is an unusual thing for a founder to say publicly, because it hands the IPO timeline entirely to a product that launched four days ago. The anti-slop positioning and the $200 million creator fund are genuine differentiators, but differentiation on taste is harder to price than differentiation on capability — and the public market, right now, is not in the mood to pay a premium for the narrative that growth is imminent.</p>
+        <div class="related">
+          <h4>Related</h4>
+          <ul>
+            <li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-07.html#story-1-databricks-launches-genie-code-and-buys-quotient-ai-while-it">Databricks launches Genie Code and buys Quotient AI while its $232 billion round sits unsigned.</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-04.html#story-0-tpg-is-leading-databricks-at-232-billion-and-the-structure-w">TPG is leading Databricks at $232 billion — and the structure will tell you what that number actually means.</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-02.html#story-2-gtcr-swapped-out-preferred-for-500-million-more-of-its-own-c">GTCR swapped out preferred for $500 million more of its own common equity before the vote even happened.</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </article>
+
+  <article class="story" id="story-2-goldman-leads-clickhouse-at-25-billion-and-becomes-a-custome" data-bucket="iconiq-portfolio" data-tags="Database,AI Infrastructure,Goldman Sachs,Nebius">
+    <div class="story-meta">
+      <span class="bucket-pill">ICONIQ Portfolio Companies</span>
+      <span class="tag">Database</span>
+<span class="tag">AI Infrastructure</span>
+<span class="tag">Goldman Sachs</span>
+<span class="tag">Nebius</span>
+    </div>
+    <h2>Goldman leads ClickHouse at $25 billion — and becomes a customer in the same deal.</h2>
+    <div class="story-source"><a href="https://news.bloomberglaw.com/private-equity/clickhouse-in-talks-for-25-billion-value-with-goldman-led-round" target="_blank" rel="noopener" title="ClickHouse in Talks for $25 Billion Value With Goldman-Led Round">news.bloomberglaw.com</a></div>
+    <ul class="tldr">
+      <li>ClickHouse is in talks to raise $500 million at a $25 billion valuation, with Goldman Sachs's growth equity arm set to lead the round.</li>
+<li>Annualized revenue hit $400 million in September, up from $250 million in May — 60% growth in four months.</li>
+<li>The proposed valuation is a 67% step-up from the $15 billion Dragoneer-led Series D closed in January 2026, and nearly four times the $6.35 billion mark from May 2025.</li>
+    </ul>
+    <div class="take">
+      <h3>The take</h3>
+      <p>ClickHouse is raising about $500 million at a $25 billion valuation, Goldman's growth arm leading, against roughly $400 million in annualized revenue as of September. That's a 62x multiple on run-rate, a 67% step-up from the $15 billion Dragoneer-led round in January, and nearly four times the $6.35 billion mark from May 2025. In eighteen months the valuation has moved roughly 4x while the business is still an open-source database company spun out of Yandex five years ago.</p>
+<p>The number that matters here isn't the multiple — everything in AI infra trades at nosebleed multiples right now. It's the revenue slope. ClickHouse went from $250 million annualized in May to $400 million in September. That's 60% growth in four months, and it's being driven by exactly the customers you'd want: Meta, Tesla, Anthropic. When the frontier labs and their largest enterprise buyers are all running your database to query the datasets that feed training and inference, you are selling picks to the people who found the actual gold. The 62x looks insane on trailing revenue and roughly half that on where the run-rate lands a year out if the current pace holds even partway.</p>
+<p>Two structural things are worth flagging that the headline buries. First, the commercial agreement with Goldman. Goldman isn't just writing the check — it's becoming a customer. That's the quiet tell that this round is as much about locking in a reference logo among the money-center banks as it is about primary capital. Financial institutions running real-time analytics on ClickHouse is a far stickier, higher-margin market than ad-tech telemetry, which is where this engine originally made its name.</p>
+<p>Second, the Nebius angle nobody allocating to the listed AI-infra names should ignore. Nebius — the renamed Yandex entity now building AI cloud — still holds an estimated 25–28% of ClickHouse. At $25 billion that stake is worth roughly $6.25 to $7 billion, sitting on a balance sheet whose public market cap the street is pricing almost entirely off the core cloud business. That's embedded optionality trading at a discount to its mark, and it's the cleaner way to get exposure to this round than waiting for a secondary allocation that Goldman will ration to its best relationships.</p>
+<p>The risk is the obvious one. A $400 million open-core business competes with Databricks, Snowflake and a dozen well-funded analytics players, and the moat on a database that anyone can download and self-host is the enterprise support contract, not the code. If growth decelerates from 60% to 25% — which happens to every infra company eventually — a 62x entry multiple compresses hard and fast. But the people pricing this aren't underwriting the database. They're underwriting the position directly underneath the AI training stack, and on that trade $25 billion is aggressive, not absurd.</p>
+    </div>
+    <div class="other-side">
+      <h3>The other side</h3>
+      <p>A 62x revenue multiple on an open-source database is a bet that the current growth slope is permanent, and it almost certainly isn't. ClickHouse competes directly with Databricks — which the recent coverage here shows is raising at $232 billion on $7 billion in annualized revenue, a far larger and more diversified data platform — plus Snowflake and a range of well-capitalized analytics alternatives. The open-core model (where the core product is freely downloadable and revenue comes from enterprise support and cloud hosting) has a structurally limited moat: a customer who outgrows the managed service can self-host without paying ClickHouse a dollar. If revenue growth decelerates to the 20–25% range that most maturing infra companies eventually hit, a 62x entry multiple implies severe multiple compression even if the absolute revenue number keeps climbing.</p>
+    </div>
+    <details class="say-more">
+      <summary>Say more &rarr;</summary>
+      <div class="say-more-content">
+        <p>The commercial agreement between Goldman and ClickHouse is the detail that changes the character of this round. Growth equity investors routinely write checks into infrastructure companies they have no operational relationship with; Goldman is apparently doing both simultaneously. That structure matters for a few reasons. Financial institutions are among the most demanding and highest-value customers for real-time analytics infrastructure — they run compliance surveillance, risk aggregation, and trading analytics on datasets that are large, time-sensitive, and heavily regulated. Winning Goldman as a reference customer in that context is a different kind of validation than having a social media company use ClickHouse to count ad impressions, which is closer to the workload that originally made the engine famous after Yandex open-sourced it in 2016.</p>
+<p>ClickHouse was spun out of Yandex — the Russian internet conglomerate that has since been restructured and rebranded as Nebius Group — in 2021. Nebius retains an estimated 25–28% equity stake in ClickHouse, according to the supplementary reporting. At a $25 billion valuation, that position would be worth roughly $6.25 to $7 billion. Nebius is a publicly traded company now focused on AI cloud infrastructure, and its public market valuation is being priced primarily on that core cloud business. If the ClickHouse stake is being carried at a meaningful discount to the $25 billion mark — which is common for minority positions in private companies on a listed parent's balance sheet — then Nebius shares represent an indirect and potentially cheaper path to the same exposure that Goldman is paying a full growth-round premium to access directly.</p>
+<p>The customer list in the source material is also worth sitting with: Meta, Tesla, and Anthropic are all named. These are not pilot customers or logo relationships — they are among the most data-intensive organizations on earth, running workloads where query latency and throughput directly affect product quality and model training economics. When Anthropic is using ClickHouse to query the datasets that feed its models, and Meta is using it at the scale Meta operates, the database has effectively become load-bearing infrastructure for the AI stack. That is a qualitatively different position than being a fast analytics tool for business intelligence dashboards, and it is the core argument for why the revenue slope from May to September looks sustainable rather than lumpy.</p>
+<p>The valuation progression is worth mapping explicitly. ClickHouse was valued at $6.35 billion as recently as May 2025. By January 2026, Dragoneer led a round at $15 billion. The current talks put it at $25 billion roughly eleven months later. Each step has been accompanied by a material revenue increase — the company is not simply re-rating on sentiment — but the multiple has also expanded at each stage, which means investors are paying more per dollar of revenue each time, not less. That is the pattern of a market pricing in acceleration, and it is also the pattern that reverses most violently when growth disappoints.</p>
+        <div class="related">
+          <h4>Related</h4>
+          <ul>
+            <li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-07.html#story-1-databricks-launches-genie-code-and-buys-quotient-ai-while-it">Databricks launches Genie Code and buys Quotient AI while its $232 billion round sits unsigned.</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-04.html#story-0-tpg-is-leading-databricks-at-232-billion-and-the-structure-w">TPG is leading Databricks at $232 billion — and the structure will tell you what that number actually means.</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-02.html#story-2-gtcr-swapped-out-preferred-for-500-million-more-of-its-own-c">GTCR swapped out preferred for $500 million more of its own common equity before the vote even happened.</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </article>
+
+  <article class="story" id="story-3-bond-traders-are-pricing-a-hike-and-a-crash-at-the-same-time" data-bucket="financial-markets" data-tags="Fed Policy,Rates,Credit,Treasuries">
+    <div class="story-meta">
+      <span class="bucket-pill">Financial Markets &amp; Economic News</span>
+      <span class="tag">Fed Policy</span>
+<span class="tag">Rates</span>
+<span class="tag">Credit</span>
+<span class="tag">Treasuries</span>
+    </div>
+    <h2>Bond traders are pricing a hike and a crash at the same time.</h2>
+    <div class="story-source"><a href="https://news.bgov.com/employee-benefits/bond-traders-bet-on-fed-hikes-while-hedging-against-a-pivot" target="_blank" rel="noopener" title="Bond Traders Bet on Fed Hikes While Hedging Against a Pivot">news.bgov.com</a>, <a href="https://etf.net/news/fed-expected-to-raise-rates-2026-12-08" target="_blank" rel="noopener" title="Fed expected to raise rates to 4%-4.25% Wednesday; the bigger risk for bond funds is the 2027 path">etf.net</a>, <a href="https://noodlesresearch.com/research/daily-digest" target="_blank" rel="noopener" title="Fed Set to Hike Into Stagflation as Curve Flattens and BTC Flows Diverge - Noodles Research">noodlesresearch.com</a></div>
+    <ul class="tldr">
+      <li>Swaps put Wednesday's quarter-point hike to 4%–4.25% at 94.9%–97.1% odds, but Treasury options markets are simultaneously crowded with bets on a sharp long-end rally that only pays if the Fed is eventually forced to reverse</li>
+<li>November payrolls fell 6,000 and the labor force shrank by 178,000 — the weakest jobs print in the current cycle — while PCE inflation sits at 3.8% against a 2% target, the precise combination that defines a stagflation hike</li>
+<li>Reverse repo balances have collapsed to $0.7 billion, effectively zero, eliminating the liquidity buffer that had partly absorbed quantitative tightening throughout the cycle</li>
+    </ul>
+    <div class="take">
+      <h3>The take</h3>
+      <p>The Fed hikes tomorrow to 4%-4.25%, its fourth time on this rate-path trade since October. The delta worth your attention isn't the quarter-point — swaps have that at 95%-plus certainty — it's that bond traders are doing two contradictory things at once. They're pricing 72% odds of another hike in January and rates above 4.7% by September 2027, higher than any of the 18 FOMC officials marked in September's dot plot. And simultaneously they're paying up for Treasury options that only pay off if the Fed is forced to reverse and 10-year yields collapse well below 5%.</p>
+<p>That's not indecision. It's the correct trade for a stagflation hike, and it tells you what smart money actually believes: the Fed tightens into weakness, breaks something, then pivots. Payrolls fell 6,000 in November, the labor force shrank 178,000, and Apollo's Torsten Slok is on record saying a hike here is a mistake. The curve agrees with him — 2s10s at +22bps is a bear-flattener, the shape you get when the front end is dragged up by policy while the long end sniffs recession. The options buyers aren't hedging the hike. They're hedging the morning the hike stops working.</p>
+<p>Here's the piece that got worse since we last wrote this. Reverse repo balances have collapsed to $0.7 billion — effectively zero. In November the drained buffer was a talking point; now it's gone entirely, which means there's no liquidity cushion left between quantitative tightening and whatever funding stress shows up next. High-yield spreads at 355bps sit in the 97th percentile and widened 7bps on the day. You have a central bank raising rates and running down its balance sheet into a market where the shock absorber is empty and credit is already priced for the top of its own range. That combination doesn't resolve gently.</p>
+<p>Where you actually get hurt is duration, and the hike itself barely touches it. TLT, at nearly 15 years of effective duration, loses about 3.7% on a quarter-point rise in long yields — but long yields move on the dots and the January signal, not the overnight rate. If Waller gets his way with a clear January pre-commitment or a half-point now, and if Thursday's CPI runs hot off October's 0.3% core, the implied path still looks too low and the long end sells off again. If instead the committee pushes back on the hikes futures are demanding, long bonds rip. The hike is decided; the convexity sits entirely in the press conference and a CPI print landing 18.5 hours later.</p>
+<p>The cleaner expression is the barbell the market is already building toward you: own the front end, where USFR and SGOV reset their coupons straight up with the policy rate, and separately own cheap optionality on a long-end rally for the eventual reversal. What you don't want is to sit naked in the belly, 5.7 years of BND duration, collecting a yield that assumes the Fed knows what it's doing on a 707-day streak in the curve's danger zone.</p>
+    </div>
+    <div class="other-side">
+      <h3>The other side</h3>
+      <p>The stagflation-then-pivot thesis assumes the labor market deterioration is real and durable, but one month of negative payrolls driven partly by a shrinking labor force is not a trend — it may be noise around a still-tight jobs market. PCE at 3.8% with core CPI running 0.3% month-over-month gives the Fed every justification to keep going, and if Thursday's November CPI print surprises to the upside, the futures-implied path above 4.7% by September 2027 starts to look conservative rather than aggressive. A central bank that hikes into genuine inflation is doing its job, not making a mistake.</p>
+    </div>
+    <details class="say-more">
+      <summary>Say more &rarr;</summary>
+      <div class="say-more-content">
+        <p>The internal disagreement at the Fed is sharper than the near-certain hike outcome suggests. Governor Christopher Waller laid down an explicit condition in November: if the committee won't pre-commit clearly to a January hike in its statement language, it should go 50 basis points now to accomplish the same tightening in one move. A Bloomberg survey found nearly half of economists expect him to dissent in favor of the larger increment. In October, Governor Lisa Cook and Cleveland Fed President Beth Hammack already dissented from a hold in favor of a quarter-point, and in July Hammack had been joined by Minneapolis Fed President Neel Kashkari and Dallas Fed President Lorie Logan in the same direction. The dissent pattern is running hawkish, which means Wednesday's statement language and the new dot plot carry more information than the rate decision itself.</p>
+<p>The September dot plot — the Fed's own published projections — had the median official penciling in 4.1% at the end of both 2026 and 2027, implying one more hike this year and then nothing. Futures are now pricing 4.71% by September 2027, roughly two additional quarter-points beyond what any of the 18 officials marked as their high case in September. That gap between what the committee projected and what the market is pricing is the actual tension in the room Wednesday afternoon, and it widens further if Thursday's CPI confirms October's hot 0.3% monthly core reading.</p>
+<p>The yield curve's shape reinforces the stress read. The 2s10s spread — the gap between two-year and ten-year Treasury yields — sits at positive 22 basis points in what the source material describes as a bear-flattening configuration. In a bear flattener, both ends of the curve are rising, but the short end rises faster because it's being pulled up by policy expectations. The long end's relative restraint reflects the bond market's growing suspicion that aggressive near-term tightening eventually slows the economy enough to bring rates back down. That is precisely the structure you'd expect if the market believed the Fed was hiking toward a policy error rather than a soft landing.</p>
+<p>High-yield credit spreads — the extra yield investors demand to hold corporate bonds rated below investment grade rather than Treasuries, a standard measure of credit stress — are at 355 basis points, sitting in the 97th percentile of their historical range and widening 7 basis points on the day. Credit at the 97th percentile while the Fed is still hiking is not a benign backdrop. It means the marginal corporate borrower is already paying near-peak stress pricing, and the liquidity cushion that might have absorbed a funding shock — the Fed's reverse repo facility, which had held hundreds of billions of dollars as recently as earlier this year — is now at $0.7 billion, functionally gone.</p>
+<p>ABN AMRO economist Rogier Quaedvlieg, who expects multiple hawkish dissents Wednesday, still forecasts this hike is the last of the cycle, with a pause in January as inflation cools. Apollo Global Management's chief economist Torsten Slok goes further, saying the hike is an outright mistake given the labor market data. The options market is effectively agreeing with both of them simultaneously: price in the hike, then buy the reversal cheap while everyone is still focused on the dot plot.</p>
+        <div class="related">
+          <h4>Related</h4>
+          <ul>
+            <li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-04.html#story-3-the-dow-s-seven-day-streak-and-the-nasdaq-s-slide-are-the-sa">The Dow's seven-day streak and the Nasdaq's slide are the same trade, not opposite ones.</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-11-25.html#story-4-the-fed-is-treating-the-nasdaq-selloff-as-a-policy-tool-not-">The Fed is treating the Nasdaq selloff as a policy tool, not a problem to solve.</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-11-16.html#story-4-treasuries-are-cushioning-equities-again-the-cushion-is-buil">Treasuries are cushioning equities again. The cushion is built on a bear steepener.</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </article>
+    <p class="no-match" role="status" hidden>
+      No stories match this combination.
+      <button type="button" class="clear-filters">Show all stories</button>
+    </p>
+  </main>
+
+  <footer>
+    <a href="https://joshgibsonbrown.github.io/daily-brief/archive.html">Archive</a>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var currentBucket = "all";
+    var currentTag = "all";
+    var stories = Array.prototype.slice.call(document.querySelectorAll(".story"));
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+    var tagFilters = Array.prototype.slice.call(document.querySelectorAll(".tag-filter"));
+    var noMatch = document.querySelector(".no-match");
+    var clearButton = document.querySelector(".clear-filters");
+
+    function storyTags(el) {
+      return (el.dataset.tags || "").split(",").filter(Boolean);
+    }
+
+    function inBucket(el, bucket) {
+      return bucket === "all" || el.dataset.bucket === bucket;
+    }
+
+    function buttonFor(buttons, key, value) {
+      for (var i = 0; i < buttons.length; i++) {
+        if (buttons[i].dataset[key] === value) return buttons[i];
+      }
+      return null;
+    }
+
+    function setActive(buttons, active) {
+      buttons.forEach(function (b) {
+        var on = b === active;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    // The section tabs and the tag chips are ANDed, and each day carries only five
+    // stories, so most pairings select nothing. Offering a tag only when some story in
+    // the current section actually carries it is what keeps the page from going blank.
+    function tagAvailable(tag) {
+      if (tag === "all") return true;
+      return stories.some(function (el) {
+        return inBucket(el, currentBucket) && storyTags(el).indexOf(tag) !== -1;
+      });
+    }
+
+    function syncTagAvailability() {
+      tagFilters.forEach(function (btn) {
+        btn.disabled = !tagAvailable(btn.dataset.tag);
+      });
+    }
+
+    function applyFilters() {
+      var visible = 0;
+      stories.forEach(function (el) {
+        var match =
+          inBucket(el, currentBucket) &&
+          (currentTag === "all" || storyTags(el).indexOf(currentTag) !== -1);
+        el.classList.toggle("hidden", !match);
+        if (match) visible++;
+      });
+      if (noMatch) noMatch.hidden = visible > 0;
+    }
+
+    function selectBucket(bucket) {
+      currentBucket = bucket;
+      setActive(tabs, buttonFor(tabs, "bucket", bucket));
+      // Changing section can strand the active tag on stories that are no longer shown.
+      if (!tagAvailable(currentTag)) selectTag("all");
+      syncTagAvailability();
+    }
+
+    function selectTag(tag) {
+      currentTag = tag;
+      setActive(tagFilters, buttonFor(tagFilters, "tag", tag));
+    }
+
+    // Filter state lives in the query string, never the fragment: the archive and the
+    // "Related" lists deep-link to #story-… anchors on this page, and rewriting the
+    // fragment would break them.
+    function saveState() {
+      if (!window.history || !window.history.replaceState) return;
+      var params = [];
+      if (currentBucket !== "all") params.push("section=" + encodeURIComponent(currentBucket));
+      if (currentTag !== "all") params.push("tag=" + encodeURIComponent(currentTag));
+      try {
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname + (params.length ? "?" + params.join("&") : "") + window.location.hash,
+        );
+      } catch (err) {
+        // Some browsers refuse replaceState on file:// URLs; filtering still works.
+      }
+    }
+
+    function restoreState() {
+      if (!window.location.search) return;
+      var params = {};
+      window.location.search
+        // Doubled backslash on purpose: this script is emitted from a TypeScript
+        // template literal, which would otherwise eat the escape and ship /^?/.
+        .replace(/^\?/, "")
+        .split("&")
+        .forEach(function (pair) {
+          var kv = pair.split("=");
+          if (kv[0]) params[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
+        });
+      var tab = params.section ? buttonFor(tabs, "bucket", params.section) : null;
+      if (tab) selectBucket(params.section);
+      var tag = params.tag ? buttonFor(tagFilters, "tag", params.tag) : null;
+      if (tag && !tag.disabled) selectTag(params.tag);
+    }
+
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        selectBucket(btn.dataset.bucket);
+        applyFilters();
+        saveState();
+      });
+    });
+
+    tagFilters.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (btn.disabled) return;
+        selectTag(btn.dataset.tag);
+        applyFilters();
+        saveState();
+      });
+    });
+
+    if (clearButton) {
+      clearButton.addEventListener("click", function () {
+        selectBucket("all");
+        selectTag("all");
+        applyFilters();
+        saveState();
+      });
+    }
+
+    restoreState();
+    syncTagAvailability();
+    applyFilters();
+  })();
+</script>
+</body>
+</html>
