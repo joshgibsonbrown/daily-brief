@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Brief — Monday, December 14, 2026</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --bg-elevated: #14171b;
+    --border: #262a30;
+    --text: #e8e8e6;
+    --text-dim: #9aa0a6;
+    --accent: #e0a458;
+    --accent-dim: #7a5a30;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 16px 16px 64px; }
+  header { padding: 16px 0 8px; }
+  header h1 { font-size: 1.4rem; margin: 0 0 2px; }
+  header .date { color: var(--text-dim); font-size: 0.9rem; }
+  .tabs, .tag-filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs { border-bottom: 1px solid var(--border); }
+  .tab, .tag-filter {
+    flex: 0 0 auto;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tab.active, .tag-filter.active {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .tag-filter[disabled] {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .story {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+  }
+  .story:last-child { border-bottom: none; }
+  .story-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .bucket-pill {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    background: rgba(224, 164, 88, 0.12);
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+  .tag {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+  .story h2 { font-size: 1.2rem; line-height: 1.35; margin: 0 0 8px; }
+  .story-source { font-size: 0.8rem; color: var(--text-dim); margin: 0 0 14px; }
+  .story-source a { color: var(--text-dim); }
+  .story-source a:hover { color: var(--text); }
+  .story h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin: 18px 0 8px; }
+  .story h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin: 16px 0 6px; }
+  .tldr { margin: 0 0 4px; padding-left: 20px; }
+  .tldr li { margin-bottom: 6px; font-size: 0.95rem; }
+  .take p, .other-side p, .say-more-content p { margin: 0 0 12px; font-size: 0.95rem; }
+  .other-side { border-left: 2px solid var(--accent-dim); padding-left: 12px; }
+  details.say-more { margin-top: 16px; }
+  summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .say-more-content { margin-top: 12px; }
+  .related ul { padding-left: 20px; margin: 0; }
+  .related a { color: var(--text-dim); font-size: 0.85rem; word-break: break-word; }
+  .story.hidden { display: none; }
+  .no-match { color: var(--text-dim); font-size: 0.9rem; padding: 40px 0; margin: 0; }
+  .no-match button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  footer { color: var(--text-dim); font-size: 0.8rem; text-align: center; padding-top: 24px; }
+  footer a { color: var(--text-dim); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Daily Brief</h1>
+    <div class="date">Monday, December 14, 2026</div>
+  </header>
+
+  <nav class="tabs" aria-label="Filter by section">
+    <button type="button" class="tab active" data-bucket="all" aria-pressed="true">All</button>
+<button type="button" class="tab" data-bucket="private-markets" aria-pressed="false">Private Markets</button>
+<button type="button" class="tab" data-bucket="iconiq-portfolio" aria-pressed="false">ICONIQ Portfolio Companies</button>
+<button type="button" class="tab" data-bucket="wealth-planning" aria-pressed="false">Family Office &amp; Wealth Planning</button>
+<button type="button" class="tab" data-bucket="financial-markets" aria-pressed="false">Financial Markets &amp; Economic News</button>
+  </nav>
+
+  <nav class="tag-filters" aria-label="Filter by tag">
+    <button type="button" class="tag-filter active" data-tag="all" aria-pressed="true">All tags</button>
+<button type="button" class="tag-filter" data-tag="AI Infrastructure" aria-pressed="false">AI Infrastructure</button>
+<button type="button" class="tag-filter" data-tag="Australia" aria-pressed="false">Australia</button>
+<button type="button" class="tag-filter" data-tag="Database" aria-pressed="false">Database</button>
+<button type="button" class="tag-filter" data-tag="Dealmaking" aria-pressed="false">Dealmaking</button>
+<button type="button" class="tag-filter" data-tag="Family Office" aria-pressed="false">Family Office</button>
+<button type="button" class="tag-filter" data-tag="Fed" aria-pressed="false">Fed</button>
+<button type="button" class="tag-filter" data-tag="Inflation" aria-pressed="false">Inflation</button>
+<button type="button" class="tag-filter" data-tag="Late-Stage VC" aria-pressed="false">Late-Stage VC</button>
+<button type="button" class="tag-filter" data-tag="Liquidity" aria-pressed="false">Liquidity</button>
+<button type="button" class="tag-filter" data-tag="PE" aria-pressed="false">PE</button>
+<button type="button" class="tag-filter" data-tag="Prediction Markets" aria-pressed="false">Prediction Markets</button>
+<button type="button" class="tag-filter" data-tag="Private Equity" aria-pressed="false">Private Equity</button>
+<button type="button" class="tag-filter" data-tag="Rates" aria-pressed="false">Rates</button>
+<button type="button" class="tag-filter" data-tag="Secondaries" aria-pressed="false">Secondaries</button>
+<button type="button" class="tag-filter" data-tag="Succession" aria-pressed="false">Succession</button>
+<button type="button" class="tag-filter" data-tag="Tax Policy" aria-pressed="false">Tax Policy</button>
+<button type="button" class="tag-filter" data-tag="Trusts" aria-pressed="false">Trusts</button>
+  </nav>
+
+  <main id="stories">
+    
+  <article class="story" id="story-0-family-offices-are-winning-competitive-auctions-against-pe-w" data-bucket="wealth-planning" data-tags="Family Office,Private Equity,Dealmaking">
+    <div class="story-meta">
+      <span class="bucket-pill">Family Office &amp; Wealth Planning</span>
+      <span class="tag">Family Office</span>
+<span class="tag">Private Equity</span>
+<span class="tag">Dealmaking</span>
+    </div>
+    <h2>Family offices are winning competitive auctions against PE. Winning is the problem.</h2>
+    <div class="story-source"><a href="https://www.businesstimes.com.sg/wealth/rich-families-bypass-private-equity-do-more-deals-themselves" target="_blank" rel="noopener" title="Rich families bypass private equity to do more deals themselves - The Business Times">businesstimes.com.sg</a></div>
+    <ul class="tldr">
+      <li>More than a quarter of 111 billionaire clients polled by UBS plan to cut PE fund allocations in the next 12 months, while nearly a third plan to increase direct private equity bets</li>
+<li>The PE industry is sitting on an estimated $3.8 trillion backlog of unsold assets, per Bain — the same illiquidity problem family offices are now voluntarily importing into their own balance sheets</li>
+<li>84% of family offices surveyed by Citigroup plan to match or increase their current pace of direct deals, even as the sector's own exit data shows 47% couldn't complete a private-markets exit they attempted in 2026</li>
+    </ul>
+    <div class="take">
+      <h3>The take</h3>
+      <p>Fourth pass on the family-office direct-deal story in two weeks, and the same Bloomberg data keeps getting recycled: 100-plus of the 500 billionaires on the index have done direct deals since the start of 2025, Citigroup says three-quarters of family offices do them, 84% plan to match or exceed current pace. The December 13 Business Times piece adds UBS's number — more than a quarter of 111 billionaire clients plan to cut PE fund allocations in the next year, nearly a third plan more direct bets. We've already made the governance argument. What's worth isolating now is the adverse-selection problem buried in the enthusiasm.</p>
+<p>Dave Sachse's line about pandemic-era &quot;tourists&quot; who got burned on peak-of-market deals and retreated is the whole story in one sentence, and the article walks right past it. Here is the mechanism nobody in this fee-flight narrative wants to confront. When a family office competes directly with Apollo or KKR for an asset and wins, it won by paying more or by accepting worse terms — because the professional bidder with better data and a deal team walked. Michael Dell's DFO outbidding buyout firms on multibillion-dollar deals is presented as a flex. It is also a warning: the family that wins a competitive auction against a disciplined institutional underwriter is, on average, the bidder who was wrong about the price.</p>
+<p>The proprietary deals — the ExchangiFi angel check that came through a son's connection, Tsetis parking $100M of Nutrafol proceeds into late-stage Anthropic — are a different animal. Those aren't competing with PE at all; they're relationship-sourced and genuinely advantaged. But the Citigroup patriarch who admitted hiring a direct-investment head &quot;has more to do with my children than a genuine strategic shift&quot; tells you how much of this $4.7 trillion rotation is capital allocation and how much is a next-gen engagement program dressed as one. Those are not the same risk budget, and they should not share a balance sheet.</p>
+<p>The fee math that's driving this is real but incomplete. Yes, you escape 2-and-20 and the lockup. What you buy instead is concentration, no diversification across a portfolio of bets, no professional governance on markdowns, and an exit problem that's worse than the one you left — this brief's own archive has 47% of family offices unable to complete a private-markets exit they attempted in 2026. Owning the packaging factory outright doesn't fix illiquidity. It removes the only party whose job was to eventually sell it.</p>
+<p>The club deals are the tell worth watching — Kravis, Roberts, and the Waltons co-investing in Valencia at a €1.25B enterprise value. Notice who's syndicating with families now: the PE founders themselves, personally. The smart ones aren't fighting the direct-deal wave; they're selling access to it as individuals while the firms they built lose the fund mandate. That's where the structural edge goes — not to the families, but to the handful of operators who can source the deal the family can't find on its own.</p>
+    </div>
+    <div class="other-side">
+      <h3>The other side</h3>
+      <p>The fee-flight argument has real math behind it. Escaping a 2-and-20 structure on a $500 million allocation saves tens of millions annually in management fees alone, before carry — and for families with genuine operating expertise in a sector, direct ownership can generate returns that a blind-pool fund structure would dilute across a broader portfolio. The Citigroup survey's 75% direct-deal participation rate didn't emerge from nowhere: some of these families have sourced proprietary deals through industry relationships that professional funds simply cannot access, and those deals are structurally different from competitive auctions.</p>
+    </div>
+    <details class="say-more">
+      <summary>Say more &rarr;</summary>
+      <div class="say-more-content">
+        <p>The adverse-selection problem at the center of this story is hiding in plain sight, and the Business Times piece doesn't stop to examine it. When a family office enters a competitive auction for a private asset and beats Apollo or KKR, the most likely explanation is not that the family had better information. It's that the professional bidder — with a dedicated deal team, sector specialists, and a portfolio of comparable assets to benchmark against — looked at the same opportunity and decided the price was wrong. The family that wins that auction is, on average, the bidder who was most wrong about value.</p>
+<p>This is not a theoretical concern. Dave Sachse's observation about pandemic-era 'tourists' — family offices that jumped into direct deals when rates were near zero, got burned on peak-of-market prices, and retreated — describes exactly this dynamic playing out in real time. The article treats it as a historical footnote. It is actually the base case for what happens when capital chasing fee savings meets a market where the most disciplined buyers are also the most willing to walk.</p>
+<p>The proprietary deal pipeline is genuinely different and worth separating out. Tommy Mayes finding ExchangiFi — a startup that helps investors diversify holdings while limiting tax bills — through his son's personal connection is not a competitive auction. Giorgos Tsetis, who sold hair-supplement company Nutrafol at a $3.5 billion valuation and set aside roughly $100 million at his family office for direct deals, backing late-stage Anthropic through a relationship channel is not a competitive auction. These are sourced through networks that professional funds cannot replicate, and the information advantage is real. The problem is that the Citigroup data — three-quarters of family offices doing direct deals, 84% planning to maintain or accelerate — cannot possibly be describing a universe of proprietary, relationship-sourced transactions. Most of that activity is competitive, and competitive is where the adverse-selection risk lives.</p>
+<p>The governance dimension compounds the return problem. When a PE fund marks down a portfolio company, there is a general partner whose fiduciary obligation runs to the fund's limited partners, a valuation committee, and an auditor. When a family office owns the packaging factory outright, the markdown is discretionary, the exit timeline is indefinite, and the person deciding whether to sell is often the same person who bought it. The 47% exit failure rate this brief has tracked through 2026 is the downstream consequence: illiquidity doesn't disappear when you cut out the fund structure, it just loses the one party whose carried interest depended on eventually resolving it.</p>
+<p>The club-deal structure emerging around assets like Valencia — the Spanish football club acquired at a €1.25 billion enterprise value including debt, with KKR co-founders Henry Kravis and George Roberts investing alongside Walmart heir Carrie Walton Penner and her husband Greg Penner — points to where the structural advantage in this market is actually accruing. It is not to the family offices. It is to the small number of operators, including PE founders investing personally rather than through their funds, who can source deals that families cannot find independently and who are now syndicating access to those deals as individuals. The families get the deal. The syndicator captures the sourcing premium. That is a better business than the one the families think they are running.</p>
+        <div class="related">
+          <h4>Related</h4>
+          <ul>
+            <li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-11.html#story-0-family-offices-are-buying-bakery-chains-to-escape-pe-they-ju">Family offices are buying bakery chains to escape PE. They just built a longer trap.</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-11.html#story-3-hong-kong-scrapped-the-precious-metals-cap-and-tightened-the">Hong Kong scrapped the precious-metals cap and tightened the substance test in the same bill</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-07.html#story-2-asia-s-aging-founders-are-sitting-on-trusts-written-for-fami">Asia's aging founders are sitting on trusts written for families that no longer exist</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </article>
+
+  <article class="story" id="story-1-clickhouse-is-the-most-expensive-name-in-the-bucket-and-the-" data-bucket="iconiq-portfolio" data-tags="Database,AI Infrastructure,Late-Stage VC">
+    <div class="story-meta">
+      <span class="bucket-pill">ICONIQ Portfolio Companies</span>
+      <span class="tag">Database</span>
+<span class="tag">AI Infrastructure</span>
+<span class="tag">Late-Stage VC</span>
+    </div>
+    <h2>ClickHouse is the most expensive name in the bucket and the round still isn't signed.</h2>
+    <div class="story-source"><a href="https://www.axios.com/pro/enterprise-software-deals/2026/12/12/enterprise-software-deals-clickhouse-palo-alto" target="_blank" rel="noopener" title="Clickhouse looks for $25B valuation, Salesforce in talks">axios.com</a></div>
+    <ul class="tldr">
+      <li>ClickHouse raised $400 million in January at a $15 billion valuation; the new ask is $500 million at $25 billion — a 67% step-up in eleven months.</li>
+<li>Annualized revenue was running at roughly $400 million at the end of Q3, meaning the valuation has expanded sharply while the revenue base has not moved proportionally since the January round.</li>
+<li>Goldman Sachs's growth equity arm is in talks to lead; no agreement has been announced and terms remain unsigned.</li>
+    </ul>
+    <div class="take">
+      <h3>The take</h3>
+      <p>Fourth time on ClickHouse in a week. Nothing material has moved on the terms — still $500 million, still $25 billion, still Goldman's growth arm, still unsigned. What the newest reporting adds is the one number that reframes the price: the January round was $400 million at $15 billion, and annualized revenue was still running at roughly $400 million at the end of Q3. So the business raised its ask by $10 billion in eleven months against revenue that, by the most recent run-rate figure available, is sitting roughly where it was when the last round priced.</p>
+<p>That is the part worth pausing on. The earlier coverage here leaned on the May-to-September growth story — $250 million to $400 million annualized, 60% in four months. Real. But the latest Bloomberg read puts the Q3 exit rate at $400 million and the step-up at 67% on the headline valuation. Multiple expansion, not revenue expansion, is doing almost all the work between January and now. At $25 billion on $400 million annualized, you are paying roughly 63 times sales for an open-source analytics database. Databricks, at the $232 billion mark we covered, is near 33 times. ElevenLabs at its $33 billion ask was around 47 times. ClickHouse is now the most expensive name on that list per dollar of revenue, and it is the one with the least differentiated moat — Postgres, Snowflake, Databricks and every hyperscaler ship a competing columnar engine.</p>
+<p>The Langfuse angle is the only thing that justifies the re-rate, and it is being undersold relative to how much of the price depends on it. ClickHouse bought its way into AI observability — tracing and evaluating which model call in an agent chain is slow or wrong. That is a genuinely good place to sit as agent workloads scale, because the logging and analytics layer gets paid regardless of which model wins. If the thesis is &quot;ClickHouse becomes the default store for agent telemetry,&quot; the multiple is a bet on a market that barely has revenue yet, not on the database business you can actually measure.</p>
+<p>Watch who is leading. Goldman's growth equity arm, not a Dragoneer or a Thrive repricing a name they already own. A bank balance sheet writing the check at the top of a late-cycle software bid tells you the marginal buyer at these levels is institutional capital hunting for pre-IPO allocation, not a specialist conviction bid. The round still hasn't been signed, same as Databricks, same as the ClickHouse talks three reports ago. The pattern across this whole bucket is deals negotiated in public at numbers that leak upward while the ink stays dry. When the terms finally print, the thing to check is whether the revenue figure moved to meet the price, or whether only the price moved.</p>
+    </div>
+    <div class="other-side">
+      <h3>The other side</h3>
+      <p>The January-to-now revenue figure may be understating the real trajectory. ClickHouse's annualized run-rate grew from $250 million in May to $400 million in September — 60% in four months — and Q4 numbers aren't in yet. If that pace held even partially into year-end, the actual revenue base at signing could be meaningfully higher than the Q3 exit rate, which would compress the multiple and make the $25 billion ask look less stretched in hindsight. The Langfuse acquisition also adds a category — AI observability, meaning tools that let developers trace and debug what AI agents are doing step by step — that has no clean revenue comp yet, so penalizing ClickHouse for a multiple that ignores that optionality may itself be mispriced.</p>
+    </div>
+    <details class="say-more">
+      <summary>Say more &rarr;</summary>
+      <div class="say-more-content">
+        <p>The framing that matters here is what kind of buyer writes a check at these terms. Goldman's growth equity arm is not a specialist software investor with a decade of ClickHouse context. It is institutional capital looking for pre-IPO exposure in a market where the obvious names — Databricks, Anthropic — are either already public or priced beyond reach. That is a different risk profile than a Dragoneer or a Thrive repricing a position they built at lower levels. When the marginal buyer is a bank's growth vehicle rather than a dedicated software fund, the price is being set by allocation demand, not by a bottoms-up view on the business.</p>
+<p>The Langfuse piece deserves more attention than it has received in the coverage so far. ClickHouse acquired Langfuse to get into AI observability — specifically, the tooling that lets developers follow a trace through an AI agent's chain of model calls and identify which step was slow, wrong, or expensive. That is a structurally attractive position: the logging and analytics layer gets paid regardless of which foundation model wins the underlying inference market. But the honest version of that thesis is that it is a bet on a market that is still being built. The revenue you can actually measure today is the columnar analytics database, which competes directly with Snowflake, Databricks, Postgres extensions, and every hyperscaler's native offering. Paying 63 times annualized sales for that business requires the Langfuse optionality to do a lot of work, and the current reporting does not break out how much of the $400 million run-rate, if any, is coming from the observability side versus the core database.</p>
+<p>The pattern across this portfolio section over the past two weeks is worth naming plainly. Databricks is at $232 billion unsigned. ClickHouse is at $25 billion unsigned. ElevenLabs was shopping $33 billion in Q1. In each case, terms leaked upward while the round stayed open. That is not coincidence — it is a negotiating dynamic where public price discovery substitutes for a closed book, and where the number that prints in the press release may reflect a different revenue base than the one that justified the original ask. The discipline when these rounds finally close is to check whether the revenue figure moved to meet the price, or whether only the price moved. On the current data, for ClickHouse, it has been the latter.</p>
+        <div class="related">
+          <h4>Related</h4>
+          <ul>
+            <li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-11.html#story-1-two-500-million-checks-one-page-a-3-5x-valuation-gap-between">Two $500 million checks, one page, a 3.5x valuation gap between them</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-09.html#story-1-canva-s-ipo-now-depends-entirely-on-a-product-it-launched-th">Canva's IPO now depends entirely on a product it launched this week.</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-09.html#story-2-goldman-leads-clickhouse-at-25-billion-and-becomes-a-custome">Goldman leads ClickHouse at $25 billion — and becomes a customer in the same deal.</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </article>
+
+  <article class="story" id="story-2-coller-raised-17-billion-to-buy-distressed-pe-stakes-the-inv" data-bucket="private-markets" data-tags="Secondaries,PE,Liquidity">
+    <div class="story-meta">
+      <span class="bucket-pill">Private Markets</span>
+      <span class="tag">Secondaries</span>
+<span class="tag">PE</span>
+<span class="tag">Liquidity</span>
+    </div>
+    <h2>Coller raised $17 billion to buy distressed PE stakes. The inventory it's buying against is 235 times larger.</h2>
+    <div class="story-source"><a href="https://convergentassets.com/news/coller-capital-raises-17-billion-as-secondary-markets-move-into-financial-mainstream/" target="_blank" rel="noopener" title="Coller Capital Raises $17 Billion as Secondary Markets Move Into Financial Mainstream - ConvergentAssets">convergentassets.com</a>, <a href="https://tube.bluvy.app/en/video/4700504" target="_blank" rel="noopener" title="Secondaries managers by capital raised, 2026: Pantheon leads — Bluvy Tube">tube.bluvy.app</a></div>
+    <ul class="tldr">
+      <li>Coller Capital closed $17 billion for its latest global secondaries platform; Pantheon leads the 2026 league table at $16.1 billion across two funds.</li>
+<li>Combined secondaries fundraising for 2026 is expected to fall short of the $145.9 billion raised in 2025 — against a JPMorgan-estimated $4 trillion in unsold PE-backed company inventory.</li>
+<li>GP-led continuation vehicles — structures that let a PE manager buy its own assets from an older fund rather than sell to a third party — hit 14% of sponsor-backed exits in H1 2026, adding to the aging NAV pile the secondaries market is supposed to clear.</li>
+    </ul>
+    <div class="take">
+      <h3>The take</h3>
+      <p>Coller Capital just raised $17 billion for its latest global secondaries platform, and Pantheon leads the 2026 league table at $16.1 billion across two funds. That's the ninth time this section has touched secondaries since mid-November, and the pattern is now unmistakable: the capital on the buy side is compounding while the thing it's meant to clear keeps getting bigger.</p>
+<p>Here's the arithmetic that should bother you. We flagged JPMorgan's count of ~33,575 unsold PE-backed companies worth roughly $4 trillion on December 7. We flagged that 42.9% of private capital NAV now sits in funds seven years or older, the highest share since 2007, on December 2. Set the entire secondaries fundraising year — call it something short of the $145.9 billion raised in 2025 — against a $4 trillion aging inventory, and the buy side is roughly 3-4% of the overhang. Even the headline raises from Coller, Pantheon, and CVC's $10 billion Fund VI don't move that ratio. The secondaries machine isn't draining the pond. It's a skimmer on the surface.</p>
+<p>What that means for pricing is the part the &quot;secondaries go mainstream&quot; story skips. When demand for liquidity structurally exceeds the capital willing to provide it, the provider sets the price, and the price is the discount. Seine was buying at a 50% average discount in sub-$15 million deals. Noveon is taking China at 40-50% off. Those are the extremes, but they tell you the direction of travel: the more NAV that ages into the seller column, the wider the clearing discount on anything that isn't a trophy continuation vehicle. Coller and Pantheon raising at this scale is not evidence the market is healthy. It's evidence the sellers are desperate enough to fund a buyer's market.</p>
+<p>The uncomfortable read for anyone sitting as an LP: you are being asked to applaud the growth of the exact mechanism that confirms your own marks are soft. Every record secondaries fund is a bet that 2021-vintage NAV is carried above where it will transact. Coller's own LPs — pensions, sovereigns, insurers — are in many cases the same institutions whose primary fund commitments are the aging inventory being priced. They're funding the discount on their own paper and calling it diversification.</p>
+<p>The move, if you have the capital and the patience, is to stop thinking of secondaries as an allocation and start thinking of it as the clearing price for the entire 2019-2022 vintage stack. The buyers writing $17 billion checks aren't catching a falling knife — they're the floor. And a floor that's only 3-4% of the inventory above it is a floor that keeps getting lower before it gets found. The question isn't whether to own secondaries exposure. It's whether the discounts you can access today are wide enough, because the NAV aging into the market behind them says they get wider.</p>
+    </div>
+    <div class="other-side">
+      <h3>The other side</h3>
+      <p>The bear case on discounts assumes a static pool of sellers, but the secondaries market is also reshaping what gets sold and when. GP-led continuation vehicles, which now represent a meaningful share of transaction volume, let managers cherry-pick their best assets for the secondary market rather than dumping distressed tail-end positions — which structurally supports pricing and compresses the discount on quality paper. Coller and Pantheon raising at this scale also signals that the institutional LP base is actively choosing to recycle capital through secondaries rather than waiting on primary exits, which is a rational response to a broken IPO market, not evidence of desperation. If M&amp;A and IPO windows reopen in 2027, the discount environment could tighten faster than the aging-NAV narrative implies.</p>
+    </div>
+    <details class="say-more">
+      <summary>Say more &rarr;</summary>
+      <div class="say-more-content">
+        <p>The Coller raise and Pantheon's league-table lead are individually impressive. Together they illustrate a structural feature of the secondaries market that the fundraising announcements consistently understate: the capital formation on the buy side is accelerating at exactly the moment the sell-side inventory is growing faster than it can be absorbed.</p>
+<p>Work through the numbers the source material actually supports. Full-year 2026 secondaries fundraising is expected to come in below the $145.9 billion raised in 2025. Call the 2026 total somewhere in the low-to-mid $130 billion range — that is an estimate, not a sourced figure, but it is consistent with the December 2 coverage noting the year would fall short despite four large European closes. Set that against JPMorgan's $4 trillion inventory count from the December 7 brief. The buy side, even in a record-adjacent year, is clearing roughly 3-4% of the overhang annually. That ratio does not improve just because individual fund sizes are getting larger; it improves only if the denominator stops growing, and nothing in the current exit environment suggests it will.</p>
+<p>The aging-NAV data makes this concrete. As of March 31, 42.9% of private capital NAV sat in funds seven years or older — the highest share since 2007. That figure predates the Coller and Pantheon closes, meaning the inventory has only grown since it was measured. Continuation vehicles, which hit $130 billion projected for full-year 2026 at 2.5 times the 2022 level, are simultaneously a liquidity tool and a mechanism for keeping assets inside the private markets ecosystem rather than clearing them into public markets. They extend the life of the inventory rather than reduce it.</p>
+<p>What this does to pricing is the part the mainstream framing of secondaries growth consistently omits. The discount data in the source material comes from the smaller end of the market — Seine Capital buying sub-$15 million positions at a 50% average discount, Noveon taking China-focused stakes at 40-50% off. Those are not representative of what Coller or Pantheon pay for a large, clean LP portfolio from a sovereign wealth fund. But they are directionally informative: when the supply of motivated sellers structurally exceeds the capital willing to buy, the buyer sets the clearing price, and that price is a discount. The larger funds benefit from that dynamic; they do not neutralize it.</p>
+<p>The institutional irony embedded in the Coller raise is worth sitting with. The firm's LP base — pensions, sovereign wealth funds, insurers — overlaps substantially with the institutions whose primary fund commitments constitute the aging inventory now being priced in the secondary market. A pension that committed to a 2020-vintage buyout fund and is now selling that position through a secondary transaction is, in effect, funding the discount on its own carried value. The secondaries allocation and the primary allocation are not independent bets; they are increasingly the same pool of capital repricing itself, with the secondary buyer capturing the spread between the GP's marked NAV and the price the market will actually clear.</p>
+<p>The Goldman Sachs framing cited in the supplementary material — that secondaries provide earlier visibility into asset performance, reduced blind pool risk, and greater control over portfolio construction — is accurate as far as it goes. But it describes the advantages to the buyer. The seller's experience is different: they are accepting a certain loss today to avoid an uncertain loss later, which is a rational trade only if the discount is smaller than the expected further markdown on the underlying asset. The growth of the secondaries market is, in part, a revealed preference about where institutional investors think private market marks are headed.</p>
+        <div class="related">
+          <h4>Related</h4>
+          <ul>
+            <li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-09.html#story-0-gps-are-using-lpac-sign-off-as-a-liability-shield-the-commit">GPs are using LPAC sign-off as a liability shield. The committees were never built for that.</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-07.html#story-0-jpmorgan-counted-33-575-unsold-pe-backed-companies-worth-4-t">JPMorgan counted 33,575 unsold PE-backed companies worth $4 trillion. Most of it won't clear at anything close to par.</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-02.html#story-0-european-managers-took-38-of-global-secondaries-fundraising-">European managers took 38% of global secondaries fundraising. The aging NAV pile they're selling against keeps growing.</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </article>
+
+  <article class="story" id="story-3-australia-s-trust-tax-fight-is-a-lobbying-campaign-dressed-a" data-bucket="wealth-planning" data-tags="Australia,Tax Policy,Succession,Trusts">
+    <div class="story-meta">
+      <span class="bucket-pill">Family Office &amp; Wealth Planning</span>
+      <span class="tag">Australia</span>
+<span class="tag">Tax Policy</span>
+<span class="tag">Succession</span>
+<span class="tag">Trusts</span>
+    </div>
+    <h2>Australia's trust tax fight is a lobbying campaign dressed as capital flight</h2>
+    <div class="story-source"><a href="https://www.afr.com/policy/tax-and-super/tax-grab-prompts-20pc-of-family-offices-to-plot-an-offshore-escape-20261214-p61knd" target="_blank" rel="noopener" title="Trust tax changes prompt 20pc of family offices to consider moving offshore, KPMG report says">afr.com</a>, <a href="https://foalmanac.com/journal/2026-van-lanschot-kempen-benelux-family-office-report" target="_blank" rel="noopener" title="Benelux family offices: succession under way, successors not ready">foalmanac.com</a></div>
+    <ul class="tldr">
+      <li>KPMG's 2026 Wealth in Transition report finds 20% of Australian family offices with $100M–$500M under management are actively exploring offshore relocation, with another 26% saying they would move if tax conditions worsen</li>
+<li>Labor's changes target discretionary trusts — structures that defer capital gains and direct distributions across generations — meaning the tax hit and the loss of the primary control mechanism arrive simultaneously</li>
+<li>Singapore, Hong Kong, and Dubai, the most-cited destination jurisdictions, have each tightened substance requirements in 2025–2026, meaning a genuine relocation now requires moving decision-makers, staff, and documented governance — not just a trust deed</li>
+    </ul>
+    <div class="take">
+      <h3>The take</h3>
+      <p>Australia's Labor government rewrote the taxation of discretionary trusts and capital gains, and KPMG's 2026 Wealth in Transition report now says 20% of family offices running $100 million to $500 million are actively exploring offshore relocation, with another 26% saying they'd move if conditions get worse. The reflexive read is capital flight, so let me argue against the fear and against the threat at the same time.</p>
+<p>Start with what &quot;actively exploring&quot; actually buys you in 2026. The jurisdictions these families are eyeing — Singapore, Hong Kong, Dubai — have spent the last eighteen months closing exactly the arbitrage that would make moving worth it. We covered Singapore's Pillar Two substance regime taking effect for financial years from January 2025, and Hong Kong tightening its substance test on family-owned holding vehicles in the same bill where it scrapped the precious-metals cap. The era where you could redomicile a trust and a brass plate and keep making the real decisions from Melbourne is over. Moving now means moving the actual decision-makers, the staff, the governance, and documenting it year after year. For a founder in their 60s or 70s with heirs in three cities, that is not a tax play. It's an emigration.</p>
+<p>Which is why the honest number here isn't 20% exploring. It's how few will go. A survey response to a KPMG partner during a tax fight is free. It's leverage, aimed squarely at Canberra, and KPMG — whose Australian advisory practice bills these same families — is a willing amplifier. Treat the 20% as a lobbying instrument, not a forecast. The revealed preference of Australian old money has been to stay, restructure, and litigate at the margins, not to decamp to a jurisdiction with a 15% minimum tax and a substance test.</p>
+<p>The thing that's genuinely mispriced is what the trust changes do to succession, not location. A discretionary trust in Australia was never only a tax wrapper — it was the control mechanism, the thing that let a patriarch park capital gains and direct distributions across generations without crystallising anything. Reprice the capital gains treatment and you don't just raise the tax bill; you break the hold-forever logic the whole structure was built on. The Benelux report out the same week is the preview: 56% of those offices are already past the first generation, 31% name unready successors as their top operational risk, and the education meant to fix it is the service they value least. Australian families are about to discover that the structure doing their tax deferral was also doing their governance, and both come undone at once.</p>
+<p>So the trade isn't watching the departure lounge. It's advisory revenue onshore — restructuring, trust resettlement, family charters with named timetables — plus the continuation of what we've tracked for a month: these families pushing capital into direct deals and illiquid operating businesses precisely while the wrapper around them is being rewritten. That's building duration into a structure that's losing its load-bearing wall.</p>
+    </div>
+    <div class="other-side">
+      <h3>The other side</h3>
+      <p>The substance-test argument cuts both ways. If the offshore jurisdictions have genuinely closed the brass-plate arbitrage, then the families who do move are the ones with the operational scale and the genuine willingness to relocate principals — and those are exactly the families whose departure would hurt most. A 20% exploration rate with even a 5% conversion rate among the largest offices represents a meaningful concentration of investable capital and advisory relationships leaving the country. Canberra should not assume that revealed preference from prior tax cycles holds when the structural incentive — the trust itself — is being dismantled rather than merely repriced.</p>
+    </div>
+    <details class="say-more">
+      <summary>Say more &rarr;</summary>
+      <div class="say-more-content">
+        <p>The KPMG survey number is doing two jobs at once, and conflating them is where the analysis goes wrong. As a forecast of actual departures, 20% is almost certainly too high — the friction of genuine relocation is enormous, and the destination jurisdictions have made it more so. Singapore's Pillar Two substance regime, which took effect for financial years beginning January 2025, means that a family whose operating business and investment vehicle sit under the same ownership tree is already inside the minimum tax net regardless of where the trust is domiciled. Hong Kong tightened its substance test on family-owned investment holding vehicles in the same legislative bill where it removed the precious-metals allocation cap. These aren't loopholes being closed; they're the entire premise of the move being invalidated.</p>
+<p>As a lobbying instrument, however, 20% is precisely calibrated. KPMG's Australian advisory practice works for these families. A published report quantifying the relocation threat, released during an active tax fight, is a submission to Canberra dressed as research. That doesn't make the underlying anxiety fake — the trust changes are real and the repricing is material — but it does mean the number should be read as a pressure tactic rather than a migration forecast. The revealed preference of Australian old money across prior tax cycles has been to stay, restructure, and contest at the margins.</p>
+<p>What the source material points toward, and what the departure-lounge framing obscures, is the succession dimension. A discretionary trust in Australia was never purely a tax vehicle. It was the mechanism by which a founder could hold appreciating assets across decades, direct distributions to family members in lower tax brackets, and defer crystallisation of gains indefinitely. Reprice the capital gains treatment and you don't just raise the annual tax bill — you remove the logic that made holding the structure worthwhile in the first place. Families that built their governance around the trust's flexibility now have to rebuild both the tax wrapper and the control architecture at the same time.</p>
+<p>The Benelux Family Office Report 2026, published by Van Lanschot Kempen and Campden Wealth just two weeks before the KPMG findings, is an instructive parallel. Among 60 Dutch and Belgian family offices surveyed, 56% are already led by the second generation or later, 31% name unready successors as their primary long-term operational risk, and next-generation education is among the services respondents rate lowest in satisfaction, at 54%. These are offices that have already navigated the first handover and still find themselves exposed. Australian families facing simultaneous trust restructuring and succession pressure are likely to discover the same gap: a written charter is not a succession plan, and a restructured trust is not a governance framework.</p>
+<p>The advisory opportunity that follows is onshore, not offshore. Trust resettlement, family charters with named timetables and defined roles, and restructuring work that separates the tax function from the control function — these are the engagements that get triggered when a load-bearing structure is repriced. Layered on top is the direct-deal trend this brief has tracked across the past month: families pushing capital into illiquid operating businesses and single-asset vehicles precisely as the wrapper around them is being rewritten. That combination — less structural protection, more illiquid exposure, succession gaps not yet closed — is where the real risk accumulates, quietly, while the debate stays focused on which families are shopping for Dubai real estate.</p>
+        <div class="related">
+          <h4>Related</h4>
+          <ul>
+            <li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-11.html#story-0-family-offices-are-buying-bakery-chains-to-escape-pe-they-ju">Family offices are buying bakery chains to escape PE. They just built a longer trap.</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-11.html#story-3-hong-kong-scrapped-the-precious-metals-cap-and-tightened-the">Hong Kong scrapped the precious-metals cap and tightened the substance test in the same bill</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-07.html#story-2-asia-s-aging-founders-are-sitting-on-trusts-written-for-fami">Asia's aging founders are sitting on trusts written for families that no longer exist</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </article>
+
+  <article class="story" id="story-4-the-fed-hiked-and-then-quietly-added-22-4bn-in-liquidity-bot" data-bucket="financial-markets" data-tags="Fed,Rates,Inflation,Prediction Markets">
+    <div class="story-meta">
+      <span class="bucket-pill">Financial Markets &amp; Economic News</span>
+      <span class="tag">Fed</span>
+<span class="tag">Rates</span>
+<span class="tag">Inflation</span>
+<span class="tag">Prediction Markets</span>
+    </div>
+    <h2>The Fed hiked and then quietly added $22.4bn in liquidity. Both moves are real.</h2>
+    <div class="story-source"><a href="https://alearesearch.io/reports/pulse/dec-12-the-fed-raised-rates-while-the-10year-yield-fell" target="_blank" rel="noopener" title="Pulse Macro - Dec 12 — Alea">alearesearch.io</a>, <a href="https://sembr.live/en/digests/fed-macro-20261212/" target="_blank" rel="noopener" title="Officials close ranks on two-to-three more hikes while the NY Fed restarts bill purchases 48 hours later - Fed Watch - sembr">sembr.live</a>, <a href="https://www.riotimesonline.com/fed-january-hike-odds-76-percent-december-13/" target="_blank" rel="noopener" title="Traders See 76.5% Chance of January Fed Hike">riotimesonline.com</a></div>
+    <ul class="tldr">
+      <li>Four Fed officials — Waller, Cook, Goolsbee, and Barkin — publicly defended two-to-three more hikes on a single Friday, with Cook stating inflation has exceeded the 2% target for more than five years</li>
+<li>The NY Fed restarted bill purchases 48 hours after tightening, planning roughly $22.4bn of front-end buying across six operations with about $5bn of new reserves out before year-end</li>
+<li>The 10-year yield fell 13 basis points to 4.88%, with 11 of those basis points coming from real yields rather than inflation expectations — the bond market pricing slower growth, not lower inflation</li>
+    </ul>
+    <div class="take">
+      <h3>The take</h3>
+      <p>This is the fifth time this section has worked the hike-into-weakness theme since mid-November, and the frame is now fully confirmed by the data rather than the pricing. The Fed hiked to 4.00–4.25% on Dec 9, November CPI fell 0.1% the next day, and on Dec 11 the 2-year closed one basis point above the 5-year — the first such inversion since exactly two years ago. January hike odds sit at 74%–76.5% across Kalshi and Polymarket. What's new, and what matters, is the split between the forward guidance and the plumbing.</p>
+<p>Here's the actual division. Waller, Cook, Goolsbee and Barkin all stood up on a single Friday to defend two-to-three more hikes. Forty-eight hours after tightening, the New York Fed restarted bill purchases — roughly $22.4bn of front-end buying across six operations, about $5bn of fresh reserves out the door before year-end. One arm of the building is telling you rates go higher; the other arm is quietly adding liquidity because reverse repo is drained to near zero and reserves are getting scarce. Both are true. They are not contradictory. They are the two separate jobs a central bank does, and the market keeps trying to read the liquidity move as a dovish wink. It isn't. It's a technical patch on a drum the Fed itself kept too tight.</p>
+<p>The genuinely interesting repricing is the curve, not the hike. The 10-year fell 13bps to 4.88%, and 11 of those basis points were real yield, not inflation expectations. That is the bond market pricing slower growth from more hikes — a bet that this tightening breaks something. The 2s10s spread compressed from 22 to 14bps and the front of the curve went inverted. Translated: traders now think 4.60% at end-2027, two-and-a-half basis points below the officials' own median, is more likely than the dots. They are fading the committee's forward campaign even as they pay up for the January move.</p>
+<p>The one number that decides this is core PCE on Dec 23. The entire hike case rests on core staying firm — November core CPI ran 0.2%, and gasoline did the headline the favor. A sub-0.2% core PCE print pulls the floor out from under the 74% and the chorus of four governors looks like it was defending a position the data had already abandoned. Watch PPI on the 15th and retail sales on the 16th as the warm-up, but the 23rd is the real tape.</p>
+<p>The positioning problem is unchanged from November: a levered balanced book is still fighting an inflation-driven stock-bond correlation, so bonds are not reliably hedging equities here. Goolsbee's structural point — that the AI chip and data-center buildout is now adding more to prices than oil — is the one that should worry anyone long the capex trade and long duration as the offset. If that's right, the growth scare the curve is pricing and the inflation the Fed is chasing are the same story, and both legs of the hedge lose together.</p>
+    </div>
+    <div class="other-side">
+      <h3>The other side</h3>
+      <p>The liquidity restart is not a trivial technical footnote. Goldman's desk and SMBC Nikko had expected $25–30bn a month in reserve-management purchases; the NY Fed came in at the very bottom of the sell-side range, around $10bn in new buying. If reserves tighten further into year-end and the Desk is forced to scale up — Barclays expected January to double to $20bn — the market will read each successive increase as a policy signal regardless of how officials frame it. A central bank that hikes with one hand and expands its balance sheet with the other has a communication problem that framing alone cannot solve, and BNY Mellon's David Tam flagged exactly that tension in public.</p>
+    </div>
+    <details class="say-more">
+      <summary>Say more &rarr;</summary>
+      <div class="say-more-content">
+        <p>The committee's internal arithmetic is worth spelling out precisely. The dot plot from December 9 shows an end-2027 median of 4.5–4.75%, against the current range of 4.00–4.25% — that gap implies two more quarter-point hikes. Nine participants clustered at two hikes, eight at three, and one outlier penciled in two cuts. The longer-run rate sits at 3.4%, with longer-run real growth at 2.2% and 2027 core PCE marked to 2.7%. That last number matters: the Fed is not projecting a return to target next year. It is projecting continued overshoot while still tightening, which is a different and more uncomfortable posture than the market's instinct to treat each hike as the last.</p>
+<p>Goolsbee's structural inflation argument deserves more attention than it has received. His claim is that the driver of price pressure has rotated from one-off supply shocks — the kind you can wait out — to excess demand, with AI-related chip and data-center spending now contributing more to prices than oil. Barkin reinforced this from the ground up: companies report rising costs on nearly every front and growing confidence they can pass those costs to customers, with broad price increases expected to hit significantly in the first quarter of 2027. If both are right, the growth scare the long end is pricing and the inflation the Fed is chasing are not separate phenomena. They are the same AI-driven demand surge showing up in two different statistics, and a portfolio that is long the capex trade and long duration as the hedge loses on both legs simultaneously.</p>
+<p>Warsh's own framing adds a layer the market has not fully absorbed. He described the December hike as a second withdrawal of accommodation, explicitly rejected the characterization that the Fed is behind the curve, and pointed to a trade-weighted dollar up nearly 5% as doing disinflationary work. His preferred labor gauge is the four-week claims average rather than the payroll headline — a choice that matters because payroll signals have been, in Barkin's word, hard to read. The PCE breadth measure Warsh cited sits at 52%, meaning inflation is still broad rather than concentrated in a few categories. That breadth is what makes a single soft print insufficient to change the trajectory.</p>
+<p>The prediction market volume is worth noting as a signal of conviction. Polymarket has seen $13.9 million traded on the January hike question in total, with $1 million in the past 24 hours alone — real money moving on a live probability. Kalshi's contract, by contrast, saw only about 47,000 contracts change hands in the same 24-hour window, making its 74% read thinner and less reliable than Polymarket's 76.5%. The two platforms sitting within three points of each other despite different liquidity profiles suggests the probability is reasonably well-anchored, not an artifact of a thin book.</p>
+<p>The December 23 core PCE print is the fulcrum. November core CPI ran 0.2%, which is the floor the hike case needs. But gasoline fell 4.6% in November and dragged the headline down 0.1%, and producer prices — due December 15 — could shift the PCE calculation meaningfully. A sub-0.2% core PCE reading would not just trim January odds; it would expose the Friday chorus of four officials as having defended a position the incoming data had already moved past.</p>
+        <div class="related">
+          <h4>Related</h4>
+          <ul>
+            <li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-09.html#story-3-bond-traders-are-pricing-a-hike-and-a-crash-at-the-same-time">Bond traders are pricing a hike and a crash at the same time.</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-12-04.html#story-3-the-dow-s-seven-day-streak-and-the-nasdaq-s-slide-are-the-sa">The Dow's seven-day streak and the Nasdaq's slide are the same trade, not opposite ones.</a></li>
+<li><a href="https://joshgibsonbrown.github.io/daily-brief/briefs/2026-11-25.html#story-4-the-fed-is-treating-the-nasdaq-selloff-as-a-policy-tool-not-">The Fed is treating the Nasdaq selloff as a policy tool, not a problem to solve.</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </article>
+    <p class="no-match" role="status" hidden>
+      No stories match this combination.
+      <button type="button" class="clear-filters">Show all stories</button>
+    </p>
+  </main>
+
+  <footer>
+    <a href="https://joshgibsonbrown.github.io/daily-brief/archive.html">Archive</a>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var currentBucket = "all";
+    var currentTag = "all";
+    var stories = Array.prototype.slice.call(document.querySelectorAll(".story"));
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+    var tagFilters = Array.prototype.slice.call(document.querySelectorAll(".tag-filter"));
+    var noMatch = document.querySelector(".no-match");
+    var clearButton = document.querySelector(".clear-filters");
+
+    function storyTags(el) {
+      return (el.dataset.tags || "").split(",").filter(Boolean);
+    }
+
+    function inBucket(el, bucket) {
+      return bucket === "all" || el.dataset.bucket === bucket;
+    }
+
+    function buttonFor(buttons, key, value) {
+      for (var i = 0; i < buttons.length; i++) {
+        if (buttons[i].dataset[key] === value) return buttons[i];
+      }
+      return null;
+    }
+
+    function setActive(buttons, active) {
+      buttons.forEach(function (b) {
+        var on = b === active;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    // The section tabs and the tag chips are ANDed, and each day carries only five
+    // stories, so most pairings select nothing. Offering a tag only when some story in
+    // the current section actually carries it is what keeps the page from going blank.
+    function tagAvailable(tag) {
+      if (tag === "all") return true;
+      return stories.some(function (el) {
+        return inBucket(el, currentBucket) && storyTags(el).indexOf(tag) !== -1;
+      });
+    }
+
+    function syncTagAvailability() {
+      tagFilters.forEach(function (btn) {
+        btn.disabled = !tagAvailable(btn.dataset.tag);
+      });
+    }
+
+    function applyFilters() {
+      var visible = 0;
+      stories.forEach(function (el) {
+        var match =
+          inBucket(el, currentBucket) &&
+          (currentTag === "all" || storyTags(el).indexOf(currentTag) !== -1);
+        el.classList.toggle("hidden", !match);
+        if (match) visible++;
+      });
+      if (noMatch) noMatch.hidden = visible > 0;
+    }
+
+    function selectBucket(bucket) {
+      currentBucket = bucket;
+      setActive(tabs, buttonFor(tabs, "bucket", bucket));
+      // Changing section can strand the active tag on stories that are no longer shown.
+      if (!tagAvailable(currentTag)) selectTag("all");
+      syncTagAvailability();
+    }
+
+    function selectTag(tag) {
+      currentTag = tag;
+      setActive(tagFilters, buttonFor(tagFilters, "tag", tag));
+    }
+
+    // Filter state lives in the query string, never the fragment: the archive and the
+    // "Related" lists deep-link to #story-… anchors on this page, and rewriting the
+    // fragment would break them.
+    function saveState() {
+      if (!window.history || !window.history.replaceState) return;
+      var params = [];
+      if (currentBucket !== "all") params.push("section=" + encodeURIComponent(currentBucket));
+      if (currentTag !== "all") params.push("tag=" + encodeURIComponent(currentTag));
+      try {
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname + (params.length ? "?" + params.join("&") : "") + window.location.hash,
+        );
+      } catch (err) {
+        // Some browsers refuse replaceState on file:// URLs; filtering still works.
+      }
+    }
+
+    function restoreState() {
+      if (!window.location.search) return;
+      var params = {};
+      window.location.search
+        // Doubled backslash on purpose: this script is emitted from a TypeScript
+        // template literal, which would otherwise eat the escape and ship /^?/.
+        .replace(/^\?/, "")
+        .split("&")
+        .forEach(function (pair) {
+          var kv = pair.split("=");
+          if (kv[0]) params[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
+        });
+      var tab = params.section ? buttonFor(tabs, "bucket", params.section) : null;
+      if (tab) selectBucket(params.section);
+      var tag = params.tag ? buttonFor(tagFilters, "tag", params.tag) : null;
+      if (tag && !tag.disabled) selectTag(params.tag);
+    }
+
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        selectBucket(btn.dataset.bucket);
+        applyFilters();
+        saveState();
+      });
+    });
+
+    tagFilters.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (btn.disabled) return;
+        selectTag(btn.dataset.tag);
+        applyFilters();
+        saveState();
+      });
+    });
+
+    if (clearButton) {
+      clearButton.addEventListener("click", function () {
+        selectBucket("all");
+        selectTag("all");
+        applyFilters();
+        saveState();
+      });
+    }
+
+    restoreState();
+    syncTagAvailability();
+    applyFilters();
+  })();
+</script>
+</body>
+</html>
